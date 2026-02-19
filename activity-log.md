@@ -4,4 +4,4 @@ Wednesday, 2/18
 
 Thursday, 2/19
 - 12:23pm - Cristobal - I'm in
-- 2:48pm - wrote walkability date. RDI dataset also can be filtered by years off the website, which is important because certain years have all states and certain ones don't.
+- 2:48pm - Max - wrote walkability date. RDI dataset also can be filtered by years off the website, which is important because certain years have all states and certain ones don't.
