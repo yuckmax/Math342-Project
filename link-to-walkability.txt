@@ -1,6 +1,7 @@
 link to national walkability index on data.gov, you can download csv from there. 
 https://catalog.data.gov/dataset/walkability-index8
 ^ the csv file is too big for git and github w/o the Git LFS extension, this will suit us fine for now.
+The publication date of the file is 2021.
 
 I have it saved in a .gitignore directory in my cloned repo on my laptop. If you leave it naked in a cloned
 repo, it is liable to be erased when you git pull.
