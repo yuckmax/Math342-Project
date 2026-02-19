@@ -1,0 +1,11 @@
+link to national walkability index, download csv from there. 
+https://catalog.data.gov/dataset/walkability-index8
+^ the csv file is too big for git and github w/o the Git LFS extension, this will suit us fine for now.
+
+The combined csv we create in pandas to import into R will only have the ~2,000 rows that are in the obesity 
+csv, rather than the ~220,000 in the walkability csv. It will be small enough to fit within the 100mb github
+file limit. 
+That being said, I'm writing down here for later that we should minimize the columns in the combined csv to
+the few we may actually use. I suggest state, county, obesity, walkability index, income, population, area,
+and an extra column of population/area. We can use income and population/area for extra stuff so that we can
+analyze a couple more correlations than just walkability vs obesity.
