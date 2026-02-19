@@ -12,3 +12,5 @@ That being said, I'm writing down here for later that we should minimize the col
 the few we may actually use. I suggest state, county, obesity, walkability index, income, population, area,
 and an extra column of population divided by area. We can use income and population/area for extra stuff so that we can
 analyze a couple more things than just walkability vs obesity.
+Scrap pop/area, obesity index has every county listed as either metro or non-metro. We can use that. Pop/area if we need
+regression though.
