@@ -14,3 +14,7 @@ and an extra column of population divided by area. We can use income and populat
 analyze a couple more things than just walkability vs obesity.
 Scrap pop/area, obesity index has every county listed as either metro or non-metro. We can use that. Pop/area if we need
 regression though.
+
+Create a multiple linear regression model, predict obesity based on variables such as income, walkability, metropolitan/nonmetropolitan, population, and area.
+Do independence testing on these factors first, then make the model.
+Go see teacher and ask about it.
