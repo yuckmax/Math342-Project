@@ -8,3 +8,6 @@ Thursday, 2/19
 
 Wednesday 3/4
 - 5:19pm - Max, Cristobal - We made new column in a walkability csv in the notebook, it is "us-xx-##" of each state. We still need to edit obesity to remove leading 0's (not ending 0's), and then merge the rows in walkability for easy merging of walkability and obesity.
+
+Thursday 3/5
+- 3:21pm - Max, Cristobal - merged rows in walkability w/ groupby, made a new df ripe for merging. Still need to change column names to make sense, filter obesity to just be year=2022, change metro_nonmetro column to boolean, and then merge the two df's on "geoId" and "geoIdFixed," keeping all of and only obesity's rows. May need to change name of "geoIdFixed" or "geoId" to match for merging.
