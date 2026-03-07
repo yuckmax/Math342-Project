@@ -11,3 +11,6 @@ Wednesday 3/4
 
 Thursday 3/5
 - 3:21pm - Max, Cristobal - merged rows in walkability w/ groupby, made a new df ripe for merging. Still need to change column names to make sense, filter obesity to just be year=2022, change metro_nonmetro column to boolean, and then merge the two df's on "geoId" and "geoIdFixed," keeping all of and only obesity's rows. May need to change name of "geoIdFixed" or "geoId" to match for merging.
+
+Saturday 3/7
+- 2:57 - Max, Cristobal - finished up data cleanup, each row of numbers is found via median, and made R file
