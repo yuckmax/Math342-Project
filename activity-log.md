@@ -14,3 +14,4 @@ Thursday 3/5
 
 Saturday 3/7
 - 2:57 - Max, Cristobal - finished up data cleanup, each row of numbers is found via median, and made R file
+- 5:17 - Max, Cristobal - mucked about in R file, wrote at bottom next steps. Our R^2 is silly and bollocks.
