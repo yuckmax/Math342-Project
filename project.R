@@ -1,4 +1,4 @@
-rm(list=ls)
+rm(list=ls())
 df = read.csv("project_data.csv", header=TRUE)
 # F-Tests and Partial F-Tests and anova and summaries and shit
 # Ultimate Goal: Make a model that predicts obesity rate in a county
@@ -79,7 +79,22 @@ model_all_reduced = step(model0, scope=list(lower=~1, upper=model_all), directio
 
 # automatic variable selection for all variables + interaction variables with dummy variable
 
-model_all_interactions = lm(df$obesityRate ~ natWalkInd + pctLowWage + pctMidWage + pctHighWage + popDensity + pedeOrientedLinks + isMetroDummy + 
+df_interactions = data.frame(
+  natWalkInd = df$natWalkInd,
+  pctLowWage = df$pctLowWage,
+  pctMidWage = df$pctMidWage,
+  pctHighWage = df$pctHighWage,
+  popDensity = df$popDensity,
+  pedeOrientedLinks = df$pedeOrientedLinks,
+  metroNatWalkInd = df$natWalkInd*df$isMetro,
+  metroPctLowWage = df$pctLowWage*df$isMetro,
+  metroPctMidWage = df$pctMidWage*df$isMetro,
+  metroPctHighWage = df$pctHighWage*df$isMetro,
+  metroPopDensity = df$popDensity*df$isMetro,
+  metroPedeOrientedLinks = df$pedeOrientedLinks*df$isMetro
+)
+
+model_all_interactions = lm(df$obesityRate ~ natWalkInd + pctLowWage + pctMidWage + pctHighWage + popDensity + pedeOrientedLinks + 
                               metroNatWalkInd + metroPctLowWage + metroPctMidWage + metroPctHighWage + metroPopDensity + metroPedeOrientedLinks)
 
 ### Stepwise regression
@@ -205,7 +220,7 @@ resid=model_all_reduced$residuals
 hist(resid, main="Histogram of Residuals", xlab="Residuals")
 qqnorm(resid, main="Normal Probability Plot of Residuals")
 qqline(resid)
-shapiro.test(resid) #very bad and unreliable at our n and lame and stupid
+#shapiro.test(resid) #very bad and unreliable at our n and lame and stupid
 
 ### Confidence and Prediction intervals in both models
 # Model_all_reduced
@@ -231,19 +246,12 @@ pred.conf.fit = pred.conf[,"fit"]
 pred.conf.upper = pred.conf[,"upr"]
 pred.conf.lower = pred.conf[,"lwr"]
 
-pred.conf_interactions=predict(model_all_interactions_lasso_adjr2, interval="confidence", level=0.95)
-pred.conf_interactions
-pred.conf_interactions.fit = pred.conf[,"fit"]
-pred.conf_interactions.upper = pred.conf[,"upr"]
-pred.conf_interactions.lower = pred.conf[,"lwr"]
-
 
 #Predictions
 pred.future = predict(model_all_reduced, prediction_ex, interval="predict", level=0.95)
 pred.future
 
 #install.packages("ggplot2")
-par(mfrow = c(3, 2))
 library(ggplot2)
 
 ggplot(df, aes(x = natWalkInd, y = obesityRate)) + geom_point() + geom_smooth(method = "lm", formula = y ~ x, color = "blue", fill = "blue", alpha = 0.2) +
@@ -258,7 +266,55 @@ ggplot(df, aes(x = popDensity, y = obesityRate)) + geom_point() + geom_smooth(me
   theme_minimal()
 ggplot(df, aes(x = pedeOrientedLinks, y = obesityRate)) + geom_point() + geom_smooth(method = "lm", formula = y ~ x, color = "blue", fill = "blue", alpha = 0.2) +
   theme_minimal()
-ggplot(df, aes(x = obesityRate, y = obesityRate)) + geom_point() + geom_smooth(method = "lm", formula = y ~ x, color = "blue", fill = "blue", alpha = 0.2) +
-  theme_minimal()
 ## I think we should maybe modify data somehow for popdensity and pedeOriented Links, and also look over plots for the interaction model.
 ## also, do the residual and diagnostics stuff for mair3
+
+###Diagnostics for model_all_interactions_reduced_3
+### Studentized Residuals
+par(mfrow = c(1,1))
+mair3 = model_all_interactions_reduced_3
+y.hat_mair3 = predict(mair3)
+e.star_mair3 = studres(mair3)
+plot(e.star_mair3~y.hat_mair3, ylim=c(-3,3), ylab="Studentized Residuals", 
+     xlab="Fitted Values", main="Plot of Studentized Residuals vs. Fitted Values")
+abline(h=2, col="blue", lty=2)
+abline(h=-2, col="blue", lty=2)
+abline(h=0)
+plot(e.star_mair3, ylim=c(-3,3), ylab="Studentized Residuals", 
+     xlab="Time Order", main="Plot of Studentized Residuals vs. Time Order")
+abline(h=2, col="blue", lty=2)
+abline(h=-2, col="blue", lty=2)
+abline(h=0)
+
+summary(influence.measures(mair3))
+par(mfrow = c(1,1))
+cook.d.model_mair3 = influence.measures(mair3)$infmat[,"cook.d"]
+cook.index_mair3 = which.max(cook.d.model_mair3)
+cook.index_mair3
+plot(cook.d.model_mair3) #smaller cook distances than in model_all_reduced. 
+
+par(mfrow = c(1, 2))
+resid_mair3=mair3$residuals
+hist(resid_mair3, main="Histogram of Residuals", xlab="Residuals")
+qqnorm(resid_mair3, main="Normal Probability Plot of Residuals")
+qqline(resid_mair3)
+#everything's about the same as model_all_reduced
+
+pred.future = predict(mair3, interval="predict", level=0.95)
+pred.future[1950,] #pred for Barnstable County
+pred.future[3078,] #pred for Boulder county
+pred.future[1453,] #pred for Oktibbeha county
+pred.future[1687,] #pred for Thurston county
+
+#plot between obesity rate and residual between predicted obesity rate and actual obesity rate
+par(mfrow=c(1,2))
+plot(x = df$obesityRate, y = abs(df$obesityRate - pred.future[,"fit"]))
+plot(x = df$obesityRate, y = pred.future[,"fit"])
+par(mfrow=c(2,3))
+plot(x = df$pctLowWage, y = pred.future[,"fit"])
+plot(x = df$pctMidWage, y = pred.future[,"fit"])
+plot(x = df$pctHighWage, y = pred.future[,"fit"])
+plot(x = df$popDensity, y = pred.future[,"fit"])
+plot(x = df$pedeOrientedLinks, y = pred.future[,"fit"])
+plot(x = df$natWalkInd, y = pred.future[,"fit"])
+whichmin(pred.future[,"fit"])
