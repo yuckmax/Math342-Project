@@ -177,8 +177,8 @@ best.subset.aR2$which[max.aR2.location,]
 
 # lasso-ing the interaction term model
 best.subset_interactions.adjr2=leaps(x=cbind(natWalkInd, pctLowWage, pctMidWage,pctHighWage, popDensity, pedeOrientedLinks, isMetroDummy, 
-                                            metroNatWalkInd, metroPctLowWage, metroPctMidWage, + metroPctHighWage, metroPopDensity, metroPedeOrientedLinks), 
-                                  y=df$obesityRate, method="adjr2")
+                                             metroNatWalkInd, metroPctLowWage, metroPctMidWage, + metroPctHighWage, metroPopDensity, metroPedeOrientedLinks), 
+                                     y=df$obesityRate, method="adjr2")
 best.subset_interactions.adjr2
 max.adjr2.value=max(best.subset_interactions.adjr2$adjr2)
 max.adjr2.location=which.max(best.subset_interactions.adjr2$adjr2)
@@ -317,4 +317,3 @@ plot(x = df$pctHighWage, y = pred.future[,"fit"])
 plot(x = df$popDensity, y = pred.future[,"fit"])
 plot(x = df$pedeOrientedLinks, y = pred.future[,"fit"])
 plot(x = df$natWalkInd, y = pred.future[,"fit"])
-whichmin(pred.future[,"fit"])
